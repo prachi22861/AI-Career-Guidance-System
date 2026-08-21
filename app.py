@@ -5,12 +5,10 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 import PyPDF2
 
 app = Flask(__name__)
-
-# =========================
 df = pd.read_csv("dataset/career_data.csv")
 
 
-# =========================
+
 def normalize(text):
     text = text.lower()
     text = text.replace("ml", "machine learning")
@@ -20,7 +18,7 @@ def normalize(text):
     return text
 
 
-# =========================
+
 def extract_resume_text(file):
     text = ""
     if file:
@@ -28,7 +26,7 @@ def extract_resume_text(file):
         for page in pdf.pages:
             text += page.extract_text() or ""
     return text
-# =========================
+
 df["Skills"] = df["Skills"].apply(normalize)
 df["Interest"] = df["Interest"].apply(normalize)
 
@@ -36,9 +34,8 @@ df["Interest"] = df["Interest"].apply(normalize)
 df["Input"] = df["Skills"] + " " + df["Skills"] + " " + df["Interest"]
 
 
-# =========================
-# 5️⃣ VECTOR + MODEL
-# =========================
+
+
 cv = TfidfVectorizer(
     ngram_range=(1,3),
     min_df=2,
@@ -50,9 +47,7 @@ model = LinearSVC()
 model.fit(X_vector, df["Career"])
 
 
-# =========================
-# 6️⃣ CAREER DATABASE
-# =========================
+
 career_info = {
 
     "AI Engineer": {
@@ -128,9 +123,6 @@ career_info = {
 
 
 
-# =========================
-# 7️⃣ ROUTES
-# =========================
 @app.route("/")
 def home():
     return render_template("index.html")
@@ -147,7 +139,7 @@ def predict():
 
     input_text = normalize(skills + " " + interest + " " + resume_text)
 
-    # SKILL EXTRACTION
+    
     skill_keywords = [
         "python", "machine learning", "deep learning",
         "tensorflow", "pytorch", "sql", "excel",
@@ -163,7 +155,7 @@ def predict():
         if skill in input_text:
             found_skills.append(skill)
 
-    # CAREER SCORING
+    
     career_scores = {
         "AI Engineer": 0,
         "Data Analyst": 0,
@@ -177,7 +169,7 @@ def predict():
         "DevOps Engineer": 0
     }
 
-    # career_map yahan rahega...
+
 
     career_map = {
     "python": ["AI Engineer", "Data Scientist", "ML Engineer", "Backend Developer"],
@@ -247,15 +239,11 @@ import PyPDF2
 
 app = Flask(__name__)
 
-# =========================
-# 1️⃣ LOAD DATA
-# =========================
+
 df = pd.read_csv("dataset/career_data.csv")
 
 
-# =========================
-# 2️⃣ TEXT NORMALIZATION
-# =========================
+
 def normalize(text):
     text = text.lower()
     text = text.replace("ml", "machine learning")
@@ -265,9 +253,7 @@ def normalize(text):
     return text
 
 
-# =========================
-# 3️⃣ RESUME TEXT EXTRACTION
-# =========================
+
 def extract_resume_text(file):
     text = ""
     if file:
@@ -276,20 +262,13 @@ def extract_resume_text(file):
             text += page.extract_text() or ""
     return text
 
-
-# =========================
-# 4️⃣ PREPROCESS DATASET
-# =========================
 df["Skills"] = df["Skills"].apply(normalize)
 df["Interest"] = df["Interest"].apply(normalize)
 
-# skills ko double weight diya (accuracy boost)
+
 df["Input"] = df["Skills"] + " " + df["Skills"] + " " + df["Interest"]
 
 
-# =========================
-# 5️⃣ VECTOR + MODEL
-# =========================
 cv = TfidfVectorizer(
     ngram_range=(1,3),
     min_df=2,
@@ -301,9 +280,6 @@ model = LinearSVC()
 model.fit(X_vector, df["Career"])
 
 
-# =========================
-# 6️⃣ CAREER DATABASE
-# =========================
 career_info = {
 
     "AI Engineer": {
@@ -378,10 +354,6 @@ career_info = {
 }
 
 
-
-# =========================
-# 7️⃣ ROUTES
-# =========================
 @app.route("/")
 def home():
     return render_template("index.html")

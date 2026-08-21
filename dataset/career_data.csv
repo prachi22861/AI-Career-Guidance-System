@@ -1,0 +1,110 @@
+Skills,Interest,Career
+Python,Machine Learning,AI Engineer
+Python,Deep Learning,AI Engineer
+TensorFlow,AI,AI Engineer
+PyTorch,Neural Networks,AI Engineer
+Python,Computer Vision,AI Engineer
+Python,NLP,AI Engineer
+Machine Learning,AI,AI Engineer
+Deep Learning,AI,AI Engineer
+AI Algorithms,Programming,AI Engineer
+Neural Networks,AI,AI Engineer
+
+SQL,Data Analysis,Data Analyst
+Excel,Data Analysis,Data Analyst
+Power BI,Data Visualization,Data Analyst
+Python,Pandas,Data Analyst
+SQL,Tableau,Data Analyst
+Statistics,Data Analysis,Data Analyst
+Excel,Reporting,Data Analyst
+Python,SQL,Data Analyst
+Power BI,Analytics,Data Analyst
+Data Visualization,Excel,Data Analyst
+
+Java,DSA,Software Developer
+Python,DSA,Software Developer
+C++,DSA,Software Developer
+Java,OOP,Software Developer
+Git,Version Control,Software Developer
+JavaScript,Programming,Software Developer
+Python,OOP,Software Developer
+DSA,Problem Solving,Software Developer
+Programming,Logic Building,Software Developer
+APIs,Backend,Software Developer
+
+AWS,Cloud,Cloud Engineer
+Azure,Cloud,Cloud Engineer
+Linux,Networking,Cloud Engineer
+Docker,DevOps,Cloud Engineer
+Kubernetes,Cloud,Cloud Engineer
+AWS,DevOps,Cloud Engineer
+Cloud Security,AWS,Cloud Engineer
+Linux,Administration,Cloud Engineer
+Networking,Cloud,Cloud Engineer
+Docker,AWS,Cloud Engineer
+
+Python,Statistics,Data Scientist
+Python,Machine Learning,Data Scientist
+Pandas,Data Science,Data Scientist
+NumPy,Data Science,Data Scientist
+Statistics,Analytics,Data Scientist
+Python,Data Mining,Data Scientist
+Machine Learning,Data Science,Data Scientist
+Predictive Modeling,Data Science,Data Scientist
+SQL,Statistics,Data Scientist
+Data Science,ML,Data Scientist
+
+Python,Machine Learning,ML Engineer
+TensorFlow,AI,ML Engineer
+PyTorch,AI,ML Engineer
+Neural Networks,ML,ML Engineer
+Model Building,AI,ML Engineer
+Deep Learning,AI,ML Engineer
+Python,AI Models,ML Engineer
+ML Algorithms,AI,ML Engineer
+Data Modeling,ML,ML Engineer
+AI Systems,Machine Learning,ML Engineer
+
+HTML CSS JavaScript,Web Development,Frontend Developer
+React,Web Development,Frontend Developer
+JavaScript,UI UX,Frontend Developer
+HTML CSS,Frontend Design,Frontend Developer
+Bootstrap,Web Design,Frontend Developer
+React,JavaScript,Frontend Developer
+UI UX,Design,Frontend Developer
+Frontend,Web Apps,Frontend Developer
+CSS,Styling,Frontend Developer
+HTML,Frontend,Frontend Developer
+
+Python,Django,Backend Developer
+Python,Flask,Backend Developer
+NodeJS,APIs,Backend Developer
+REST API,Backend,Backend Developer
+Database,SQL,Backend Developer
+Backend,System Design,Backend Developer
+Python,Backend,Backend Developer
+Flask,APIs,Backend Developer
+Django,Web Apps,Backend Developer
+SQL,Backend Systems,Backend Developer
+
+SQL,Power BI,Business Analyst
+Excel,Reporting,Business Analyst
+Power BI,Dashboard,Business Analyst
+Business Intelligence,SQL,Business Analyst
+Analytics,Business,Business Analyst
+Data Analysis,Reporting,Business Analyst
+Excel,Dashboards,Business Analyst
+SQL,Analytics,Business Analyst
+BI Tools,Data,Business Analyst
+Visualization,Business,Business Analyst
+
+AWS,DevOps,DevOps Engineer
+Docker,Jenkins,DevOps Engineer
+CI/CD,AWS,DevOps Engineer
+Linux,Docker,DevOps Engineer
+Kubernetes,DevOps,DevOps Engineer
+Automation,Cloud,DevOps Engineer
+Git,CI/CD,DevOps Engineer
+AWS,Infrastructure,DevOps Engineer
+Monitoring,DevOps,DevOps Engineer
+Deployment,Cloud,DevOps Engineer

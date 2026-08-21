@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Career Guidance system</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #0f172a, #020617);
+            color: white;
+        }
+
+        .container {
+            width: 75%;
+            margin: 30px auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #60a5fa;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        input {
+            width: 48%;
+            padding: 12px;
+            margin: 5px 1%;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: linear-gradient(90deg, #3b82f6, #22c55e);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .grid {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .box {
+            flex: 1;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .green { color: #22c55e; }
+        .red { color: #ef4444; }
+
+        .progress {
+            width: 100%;
+            height: 20px;
+            background: #1f2937;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 20px;
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+            text-align: center;
+            font-size: 12px;
+            line-height: 20px;
+            transition: width 1s ease-in-out;
+        }
+
+        canvas {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>AI career guidance system</h1>
+        <p>Smart Career Prediction System</p>
+    </div>
+
+    <!-- FORM -->
+    <div class="card">
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+
+        <input type="text" name="skills" placeholder="Enter your skills (optional)">
+        <input type="text" name="interest" placeholder="Enter your interest (optional)">
+
+        <input type="file" name="resume" accept=".pdf">
+
+        <button type="submit">Predict Career</button>
+
+    </form>
+</div>
+    {% if result %}
+
+    <!-- RESULT -->
+    <div class="card">
+        <h2>🎯 Career: {{ result }}</h2>
+        <p><b>Skills:</b> {{ details.skills }}</p>
+        <p><b>Salary:</b> {{ details.salary }}</p>
+        <p><b>Roadmap:</b> {{ details.roadmap }}</p>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="card">
+        <h3>📊 Skill Match: {{ match_percent }}%</h3>
+
+        <div class="progress">
+            <div class="bar" style="width:{{ match_percent }}%;">
+                {{ match_percent }}%
+            </div>
+        </div>
+    </div>
+<!-- CONFIDENCE SCORE -->
+
+<div class="card">
+    <h3>🤖 Prediction Confidence</h3>
+    <h2 style="color:#60a5fa;">{{ confidence }}%</h2>
+</div>
+
+<!-- DETECTED SKILLS -->
+
+<div class="card">
+    <h3>🛠 Detected Skills</h3>
+
+```
+{% if found_skills %}
+    <ul>
+    {% for skill in found_skills %}
+        <li>{{ skill }}</li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No skills detected from resume.</p>
+{% endif %}
+```
+
+</div>
+
+<!-- TOP 3 CAREERS -->
+
+<div class="card">
+    <h3>🏆 Top 3 Career Recommendations</h3>
+
+```
+<ol>
+{% for career, score in top_careers %}
+    <li>
+        <b>{{ career }}</b> (Score: {{ score }})
+    </li>
+{% endfor %}
+</ol>
+```
+
+</div>
+
+<!-- RECOMMENDED COURSES -->
+
+<div class="card">
+    <h3>📚 Recommended Learning Path</h3>
+
+```
+{% if result == "AI Engineer" %}
+    <ul>
+        <li>Python Programming</li>
+        <li>Machine Learning</li>
+        <li>Deep Learning</li>
+    </ul>
+
+{% elif result == "Data Scientist" %}
+    <ul>
+        <li>Python for Data Science</li>
+        <li>Statistics</li>
+        <li>Machine Learning</li>
+    </ul>
+
+{% elif result == "Frontend Developer" %}
+    <ul>
+        <li>HTML & CSS</li>
+        <li>JavaScript</li>
+        <li>React</li>
+    </ul>
+
+{% elif result == "Backend Developer" %}
+    <ul>
+        <li>Python</li>
+        <li>Flask</li>
+        <li>Django</li>
+    </ul>
+
+{% elif result == "Cloud Engineer" %}
+    <ul>
+        <li>Linux</li>
+        <li>AWS</li>
+        <li>Docker</li>
+    </ul>
+
+{% endif %}
+```
+
+</div>
+
+    <!-- SKILLS -->
+    <div class="grid">
+
+        <div class="box">
+            <h3 class="green">✔ Matched Skills</h3>
+            <ul>
+                {% for skill in matched %}
+                <li class="green">{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="box">
+            <h3 class="red">❌ Missing Skills</h3>
+            <ul>
+                {% for m in missing %}
+                <li class="red">{{ m }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- RADAR CHART -->
+    <div class="card">
+        <h3>📈 Skill Analysis Chart</h3>
+        <canvas id="skillChart"></canvas>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('skillChart');
+
+        new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ["Match Strength", "Skill Coverage", "Career Fit", "Learning Gap", "Potential"],
+                datasets: [{
+                    label: 'Profile Score',
+                    data: [
+                        {{ match_percent }},
+                        {{ match_percent }},
+                        {{ match_percent }},
+                        {{ 100 - match_percent }},
+                        {{ match_percent }}
+                    ],
+                    backgroundColor: 'rgba(34,197,94,0.2)',
+                    borderColor: '#22c55e',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+    </script>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
